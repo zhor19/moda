@@ -23,13 +23,13 @@
         .filter-btn.active-filter { color: black; border-bottom: 2px solid black; }
     </style>
 </head>
-<body class="bg-white text-gray-900">
+<body class="bg-rose-50 text-gray-900">
 
-    <nav class="flex flex-col md:flex-row justify-between items-center px-8 py-6 border-b border-gray-100 sticky top-0 bg-white z-50">
+    <nav class="flex flex-col md:flex-row justify-between items-center px-8 py-6 border-b border-gray-100 sticky top-0 bg-rose-100 z-50">
         <div class="logo text-3xl font-bold tracking-tighter mb-4 md:mb-0 cursor-pointer" onclick="changePage('home')">V&É</div>
         <ul class="flex space-x-8 text-sm uppercase tracking-widest font-medium">
             <li><button onclick="changePage('home')" class="hover:text-amber-600 transition">Inicio</button></li>
-            <li><button onclick="changePage('catalog')" class="hover:text-amber-600 transition font-bold">Catálogo</button></li>
+            <li><button onclick="changePage('catalog')" class="hover:text-amber-600 transition">Catálogo</button></li>
             <li><button onclick="changePage('collection')" class="hover:text-amber-600 transition">Colección</button></li>
             <li><button onclick="changePage('runway')" class="hover:text-amber-600 transition">Pasarela</button></li>
         </ul>
@@ -38,12 +38,11 @@
     <main id="main-content" class="min-h-[80vh] transition-opacity duration-300">
         </main>
 
-    <footer class="py-12 border-t border-gray-100 text-center">
+    <footer class="py-12 border-t border-gray-100 bg-rose-150 text-center">
         <p class="text-xs text-gray-400 uppercase tracking-widest">&copy; 2026 VOGUE & ÉLAN Studio</p>
     </footer>
 
     <script>
-        // Datos de la aplicación
         const vestidos = [
             { nombre: "Vestido de Seda Minimal", marca: "Vogue", precio: "250€", img: "https://media.istockphoto.com/id/1089326536/es/foto/horizontal-recortada-imagen-de-mujer-delgada-elegante-hermosa-falda-amarilla-pie-de-modelo.jpg?s=2048x2048&w=is&k=20&c=nG6gkRQde6Q74uCIAk55SlqFVyHR3YekGKdR5wnOQtc=" },
             { nombre: "Gala Nocturna", marca: "Élan", precio: "480€", img: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=400" },
@@ -55,11 +54,10 @@
             { nombre: "Corte Imperial", marca: "Élan", precio: "550€", img: "https://images.unsplash.com/photo-1518732714860-b62714ce0c59?auto=format&fit=crop&w=400" }
         ];
 
-        // Generador de Cards
         function renderDressCards(items) {
             return items.map(v => `
                 <div class="group hover-zoom animate-fade-up">
-                    <div class="relative overflow-hidden aspect-[3/4] mb-4 bg-gray-50 rounded-sm">
+                    <div class="relative overflow-hidden aspect-[3/4] mb-4 bg-rose-50 rounded-sm">
                         <img src="${v.img}" class="w-full h-full object-cover">
                     </div>
                     <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-1">${v.marca}</p>
@@ -86,7 +84,7 @@
 
         const pages = {
             home: `
-                <section class="relative h-[70vh] flex items-center justify-center bg-gray-50 overflow-hidden animate-fade-up">
+                <section class="relative h-[70vh] flex items-center justify-center bg-rose-50 overflow-hidden animate-fade-up">
                     <div class="text-center z-10 px-4">
                         <span class="uppercase tracking-[0.3em] text-sm mb-4 block text-gray-500 font-medium">Temporada 2026</span>
                         <h1 class="text-6xl md:text-8xl mb-6">Élan Vital</h1>
