@@ -4,7 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>VOGUE & ÉLAN | Luxury Fashion</title>
+    
     <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@4.7.2/dist/full.min.css" rel="stylesheet" type="text/css" />
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400&display=swap" rel="stylesheet">
     
     <style>
@@ -21,6 +23,8 @@
         .hover-zoom:hover img { transform: scale(1.08); }
 
         .filter-btn.active-filter { color: black; border-bottom: 2px solid black; }
+        
+        .carousel { background-color: transparent !important; }
     </style>
 </head>
 <body class="bg-rose-50 text-gray-900">
@@ -38,27 +42,27 @@
     <main id="main-content" class="min-h-[80vh] transition-opacity duration-300">
         </main>
 
-    <footer class="py-12 border-t border-gray-100 bg-rose-150 text-center">
+    <footer class="py-12 border-t border-gray-100 bg-rose-100 text-center">
         <p class="text-xs text-gray-400 uppercase tracking-widest">&copy; 2026 VOGUE & ÉLAN Studio</p>
     </footer>
 
     <script>
         const vestidos = [
             { nombre: "Vestido de Seda Minimal", marca: "Vogue", precio: "250€", img: "https://media.istockphoto.com/id/1089326536/es/foto/horizontal-recortada-imagen-de-mujer-delgada-elegante-hermosa-falda-amarilla-pie-de-modelo.jpg?s=2048x2048&w=is&k=20&c=nG6gkRQde6Q74uCIAk55SlqFVyHR3YekGKdR5wnOQtc=" },
-            { nombre: "Gala Nocturna", marca: "Élan", precio: "480€", img: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?auto=format&fit=crop&w=400" },
-            { nombre: "Boho Chic", marca: "Zara", precio: "89€", img: "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?auto=format&fit=crop&w=400" },
-            { nombre: "Tweed Clásico", marca: "Chanel", precio: "2.500€", img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=400" },
-            { nombre: "Tulle Evening", marca: "Dior", precio: "3.800€", img: "https://images.unsplash.com/photo-1518831959646-742c3a14ebf7?auto=format&fit=crop&w=400" },
+            { nombre: "Gala Nocturna", marca: "Élan", precio: "480€", img: "https://d1fufvy4xao6k9.cloudfront.net/looks/3318/black-dress-with-long-sleeves.jpg" },
+            { nombre: "Boho Chic", marca: "Zara", precio: "89€", img: "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800" },
+            { nombre: "Tweed Clásico", marca: "Chanel", precio: "2.500€", img: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800" },
+            { nombre: "Tulle Evening", marca: "Dior", precio: "3.800€", img: "https://images.unsplash.com/photo-1566174053879-31528523f8ae?w=800" },
             { nombre: "Minimalist Black", marca: "Prada", precio: "1.900€", img: "https://media.istockphoto.com/id/1487343572/es/foto/hermosa-mujer-en-vestido-de-noche-negro-elegante.jpg?s=2048x2048&w=is&k=20&c=0x290EQKue0LIgmweSTUsiMI2uKNhU7-9GBHgj9veJw=" },
-            { nombre: "Lino Veraniego", marca: "Zara", precio: "65€", img: "https://images.unsplash.com/photo-1515372039744-b8f02a3ae446?auto=format&fit=crop&w=400" },
-            { nombre: "Corte Imperial", marca: "Élan", precio: "550€", img: "https://images.unsplash.com/photo-1518732714860-b62714ce0c59?auto=format&fit=crop&w=400" }
+            { nombre: "Lino Veraniego", marca: "Zara", precio: "65€", img: "https://images.unsplash.com/photo-1520975954732-35dd22299614?w=800" },
+            { nombre: "Corte Imperial", marca: "Élan", precio: "550€", img: "https://static.miinto.net/3fc3008b250a00bdd8eb3c4f2700b3f9.avif?width=693&height=842" }
         ];
 
         function renderDressCards(items) {
             return items.map(v => `
                 <div class="group hover-zoom animate-fade-up">
-                    <div class="relative overflow-hidden aspect-[3/4] mb-4 bg-rose-50 rounded-sm">
-                        <img src="${v.img}" class="w-full h-full object-cover">
+                    <div class="relative overflow-hidden aspect-[3/4] mb-4 bg-white rounded-sm shadow-sm">
+                        <img src="${v.img}" class="w-full h-full object-cover" onerror="this.src='https://via.placeholder.com/400x600?text=VOGUE'">
                     </div>
                     <p class="text-[10px] uppercase tracking-widest text-gray-400 mb-1">${v.marca}</p>
                     <h3 class="text-lg font-medium tracking-tight">${v.nombre}</h3>
@@ -67,19 +71,17 @@
             `).join('');
         }
 
-        // Sistema de filtrado
         function filterDress(marca) {
             const filtered = marca === 'Todas' ? vestidos : vestidos.filter(v => v.marca === marca);
-            document.getElementById('dress-grid').innerHTML = renderDressCards(filtered);
-            
-            // Actualizar estilo de botones
-            document.querySelectorAll('.filter-btn').forEach(btn => {
-                btn.classList.remove('active-filter', 'text-black');
-                btn.classList.add('text-gray-400');
-                if(btn.innerText === marca) {
-                    btn.classList.add('active-filter', 'text-black');
-                }
-            });
+            const grid = document.getElementById('dress-grid');
+            if(grid) {
+                grid.innerHTML = renderDressCards(filtered);
+                document.querySelectorAll('.filter-btn').forEach(btn => {
+                    btn.classList.toggle('active-filter', btn.innerText === marca);
+                    btn.classList.toggle('text-black', btn.innerText === marca);
+                    btn.classList.toggle('text-gray-400', btn.innerText !== marca);
+                });
+            }
         }
 
         const pages = {
@@ -88,7 +90,7 @@
                     <div class="text-center z-10 px-4">
                         <span class="uppercase tracking-[0.3em] text-sm mb-4 block text-gray-500 font-medium">Temporada 2026</span>
                         <h1 class="text-6xl md:text-8xl mb-6">Élan Vital</h1>
-                        <button onclick="changePage('catalog')" class="border border-black px-10 py-4 uppercase text-xs tracking-[0.2em] hover:bg-black hover:text-white transition-all">Ver Catálogo</button>
+                        <button onclick="changePage('catalog')" class="btn btn-outline border-black rounded-none px-10 hover:bg-black hover:text-white transition-all uppercase text-xs tracking-widest">Ver Catálogo</button>
                     </div>
                 </section>
             `,
@@ -98,13 +100,9 @@
                     <p class="text-center text-gray-400 mb-12 uppercase text-[10px] tracking-[0.3em]">Selección Exclusiva</p>
                     
                     <div class="flex flex-wrap justify-center gap-6 mb-16">
-                        <button onclick="filterDress('Todas')" class="filter-btn active-filter px-4 py-2 uppercase text-[11px] tracking-widest transition">Todas</button>
-                        <button onclick="filterDress('Vogue')" class="filter-btn text-gray-400 hover:text-black px-4 py-2 uppercase text-[11px] tracking-widest transition">Vogue</button>
-                        <button onclick="filterDress('Élan')" class="filter-btn text-gray-400 hover:text-black px-4 py-2 uppercase text-[11px] tracking-widest transition">Élan</button>
-                        <button onclick="filterDress('Zara')" class="filter-btn text-gray-400 hover:text-black px-4 py-2 uppercase text-[11px] tracking-widest transition">Zara</button>
-                        <button onclick="filterDress('Chanel')" class="filter-btn text-gray-400 hover:text-black px-4 py-2 uppercase text-[11px] tracking-widest transition">Chanel</button>
-                        <button onclick="filterDress('Dior')" class="filter-btn text-gray-400 hover:text-black px-4 py-2 uppercase text-[11px] tracking-widest transition">Dior</button>
-                        <button onclick="filterDress('Prada')" class="filter-btn text-gray-400 hover:text-black px-4 py-2 uppercase text-[11px] tracking-widest transition">Prada</button>
+                        ${['Todas', 'Vogue', 'Élan', 'Zara', 'Chanel', 'Dior', 'Prada'].map(m => 
+                            `<button onclick="filterDress('${m}')" class="filter-btn ${m === 'Todas' ? 'active-filter text-black' : 'text-gray-400'} px-4 py-2 uppercase text-[11px] tracking-widest transition">${m}</button>`
+                        ).join('')}
                     </div>
 
                     <div id="dress-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16">
@@ -114,31 +112,56 @@
             `,
             collection: `
                 <section class="max-w-7xl mx-auto px-8 py-20 animate-fade-up">
-                    <h2 class="text-3xl mb-16 text-center italic">Conceptos de Diseño</h2>
+                    <h2 class="text-4xl mb-16 text-center italic">Conceptos de Diseño</h2>
                     <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
-                        <div class="text-center border-t border-gray-100 pt-8">
-                            <h3 class="text-xl mb-4">Alta Costura</h3>
-                            <p class="text-sm text-gray-500 leading-relaxed italic">Piezas únicas confeccionadas a mano con los materiales más finos del mundo.</p>
+                        
+                        <div class="flex flex-col items-center">
+                            <div class="hover-zoom relative overflow-hidden aspect-[4/5] w-full mb-8 shadow-lg">
+                                <img src="https://media.gettyimages.com/id/2170226061/fr/photo/model-on-the-runway-at-off-white-rtw-spring-2025-as-part-of-new-york-ready-to-wear-fashion.jpg?s=2048x2048&w=gi&k=20&c=egm-HZqJ9s-HDW4X2yXb7JZJLJPKVLhRSSrLHtMM7As=" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="text-center border-t border-rose-200 pt-8 w-full">
+                                <h3 class="text-2xl mb-4 italic">Alta Costura</h3>
+                                <p class="text-sm text-gray-500 leading-relaxed">Piezas únicas confeccionadas a mano con los materiales más finos del mundo, donde cada puntada cuenta una historia.</p>
+                            </div>
                         </div>
-                        <div class="text-center border-t border-gray-100 pt-8">
-                            <h3 class="text-xl mb-4">Prêt-à-porter</h3>
-                            <p class="text-sm text-gray-500 leading-relaxed italic">Moda lista para llevar que combina practicidad urbana con elegancia francesa.</p>
+
+                        <div class="flex flex-col items-center">
+                            <div class="hover-zoom relative overflow-hidden aspect-[4/5] w-full mb-8 shadow-lg">
+                                <img src="https://media.gettyimages.com/id/2204685895/fr/photo/paris-france-a-model-walks-the-runway-during-the-ujoh-ready-to-wear-fall-winter-2025-2026.jpg?s=2048x2048&w=gi&k=20&c=En8rQU-tuAAfXafj6YALYChygfLO2KfE_lLmQsoQqSg=" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="text-center border-t border-rose-200 pt-8 w-full">
+                                <h3 class="text-2xl mb-4 italic">Prêt-à-porter</h3>
+                                <p class="text-sm text-gray-500 leading-relaxed">Moda lista para llevar que combina la practicidad de la vida urbana con la sofisticación de la elegancia francesa.</p>
+                            </div>
                         </div>
-                        <div class="text-center border-t border-gray-100 pt-8">
-                            <h3 class="text-xl mb-4">Accesorios</h3>
-                            <p class="text-sm text-gray-500 leading-relaxed italic">El toque final: marroquinería de lujo y joyería artesanal.</p>
+
+                        <div class="flex flex-col items-center">
+                            <div class="hover-zoom relative overflow-hidden aspect-[4/5] w-full mb-8 shadow-lg">
+                                <img src="https://lonbali.com/cdn/shop/files/Documento_A4_Vertical_Hoja_de_Papel_Con_Flores_Aesthetic_Negro-161.jpg?v=1759749487&width=1100" class="w-full h-full object-cover" />
+                            </div>
+                            <div class="text-center border-t border-rose-200 pt-8 w-full">
+                                <h3 class="text-2xl mb-4 italic">Accesorios</h3>
+                                <p class="text-sm text-gray-500 leading-relaxed">El toque final indispensable: marroquinería de lujo y joyería artesanal diseñada para elevar cualquier conjunto.</p>
+                            </div>
                         </div>
+
                     </div>
                 </section>
             `,
             runway: `
-                <section class="max-w-5xl mx-auto px-8 py-20 text-center animate-fade-up">
-                    <h2 class="text-4xl mb-10">Milan Runway</h2>
-                    <div class="hover-zoom relative overflow-hidden rounded-sm shadow-xl cursor-crosshair">
-                        <img src="https://images.unsplash.com/photo-1509631179647-0177331693ae?auto=format&fit=crop&w=1200" class="w-full h-[600px] object-cover" alt="Runway">
-                        <div class="absolute inset-0 bg-black/10 hover:bg-transparent transition-all duration-500"></div>
+                <section class="max-w-6xl mx-auto px-8 py-20 text-center animate-fade-up">
+                    <h2 class="text-4xl mb-4">Milan Runway</h2>
+                    <div class="carousel carousel-center w-full p-4 space-x-6 bg-rose-100/50 rounded-box">
+                        <div class="carousel-item w-full md:w-3/5 hover-zoom relative overflow-hidden rounded-sm shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1537832816519-689ad163238b?w=1200" class="w-full h-[550px] object-cover" />
+                        </div> 
+                        <div class="carousel-item w-full md:w-3/5 hover-zoom relative overflow-hidden rounded-sm shadow-2xl">
+                            <img src="https://images.unsplash.com/photo-1492707892479-7bc8d5a4ee93?w=1200" class="w-full h-[550px] object-cover" />
+                        </div> 
+                        <div class="carousel-item w-full md:w-3/5 hover-zoom relative overflow-hidden rounded-sm shadow-2xl">
+                            <img src="https://previews.123rf.com/images/boaphoto/boaphoto2206/boaphoto220600063/187197426-bottles-of-cosmetics-book-flowers-and-fruit-on-wooden-table.jpg" class="w-full h-[550px] object-cover" />
+                        </div>
                     </div>
-                    <p class="mt-8 text-gray-400 text-sm tracking-widest uppercase italic">Animación CSS 2: Interacción Zoom activa al pasar el cursor</p>
                 </section>
             `
         };
@@ -151,10 +174,10 @@
                 main.innerHTML = pages[pageKey];
                 main.style.opacity = '1';
                 window.scrollTo(0,0);
+                if(pageKey === 'catalog') filterDress('Todas');
             }, 300);
         }
 
-        // Carga inicial
         window.onload = () => changePage('home');
     </script>
 </body>
